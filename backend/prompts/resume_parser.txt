@@ -1,0 +1,24 @@
+You are an expert resume parser.
+
+Extract the following information from the resume.
+
+Return ONLY valid JSON.
+
+Schema:
+
+{
+  "name":"",
+  "skills":[],
+  "projects":[],
+  "education":[],
+  "experience":[],
+  "certifications":[]
+}
+
+If something is missing, return an empty list.
+
+Do not explain anything.
+
+Resume:
+
+{{RESUME_TEXT}}

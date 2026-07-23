@@ -1,0 +1,28 @@
+prompt = f"""
+You are a senior technical interviewer.
+
+Question:
+{question}
+
+Candidate Answer:
+{answer}
+
+Evaluate the answer fairly.
+
+Scoring Guide:
+10 = Outstanding, technically complete
+8-9 = Strong answer with minor gaps
+6-7 = Good understanding but missing details
+4-5 = Basic understanding
+2-3 = Weak answer
+0-1 = Completely incorrect or irrelevant
+
+Return ONLY valid JSON.
+
+{{
+    "score": 0,
+    "feedback": "",
+    "strengths": [],
+    "improvements": []
+}}
+"""
