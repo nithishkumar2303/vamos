@@ -1,15 +1,16 @@
 import json
-
+from services.report_service import ReportService
 from storage.sessions import session_storage
 from services.ai_service import AIService
 
-MAX_QUESTIONS = 5
+MAX_QUESTIONS = 3
 
 
 class InterviewService:
 
     def __init__(self):
         self.ai = AIService()
+        self.report_service = ReportService()
 
     # -----------------------------
     # First Question
@@ -159,14 +160,16 @@ Return ONLY the question.
         if len(session["history"]) >= MAX_QUESTIONS:
 
             report = self.generate_final_report(session)
-
+            pdf_path = self.report_service.generate_pdf(session,report)
             session["report"] = report
-
+            session["pdf_path"] = pdf_path  
             session_storage.update_session(session_id, session)
 
             return {
+                "success": True,
                 "interview_completed": True,
-                "report": report
+                "report": report,
+                "pdf_path": pdf_path
             }
 
         # Increment ONLY ONCE
